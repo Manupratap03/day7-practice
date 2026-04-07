@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Day 7 - Objects</title>
+</head>
+
+<body>
+
+<h2>Add User</h2>
+
+<input id="nameInput" placeholder="Enter name">
+<button onclick="handleAdd()">Add</button>
+<button onclick="clearInput()">Clear</button>
+
+<h3>Users List:</h3>
+<ul id="userList"></ul>
+
+<script>
+
+let users = [];
+
+// MAIN FUNCTION
+function handleAdd() {
+    let name = getInputValue();
+
+    let validation = validateName(name);
+    if (validation !== "valid") {
+        alert(validation);
+        return;
+    }
+
+    let user = createUserObject(name);
+    addUser(user);
+    displayUsers();
+    clearInput();
+}
+
+// GET INPUT
+function getInputValue() {
+    return document.getElementById("nameInput").value;
+}
+
+// VALIDATE
+function validateName(name) {
+    if (name === "") {
+        return "Enter name";
+    }
+    if (name.length < 3) {
+        return "Name too short";
+    }
+    return "valid";
+}
+
+// CREATE OBJECT
+function createUserObject(name) {
+    return {
+        id: Math.floor(Math.random() * 1000),
+        name: name
+    };
+}
+
+// ADD TO ARRAY
+function addUser(user) {
+    users.push(user);
+}
+
+// DISPLAY USERS
+function displayUsers() {
+    let list = document.getElementById("userList");
+    list.innerHTML = "";
+
+    for (let i = 0; i < users.length; i++) {
+        list.innerHTML += "<li>ID: " + users[i].id + " | Name: " + users[i].name + "</li>";
+    }
+}
+
+// CLEAR INPUT
+function clearInput() {
+    document.getElementById("nameInput").value = "";
+}
+
+</script>
+
+</body>
+</html>
